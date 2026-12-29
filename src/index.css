@@ -9,33 +9,40 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #ededf0;
-  --primary-cta-text: #15161a;
-  --secondary-cta: #1f2025;
-  --secondary-cta-text: #ededf0;
-  --background-accent: #d9ff5c;
+  --primary-cta: #00f5a0;
+  --primary-cta-text: #12082e;
+  --secondary-cta: #ff4fa3;
+  --secondary-cta-text: #12082e;
+  --background-accent: #ffe600;
 
-  --background: #15161a;
-  --foreground: #ededf0;
-  --card: #1f2025;
+  --pop-pink: #ff2e93;
+  --pop-cyan: #00e5ff;
+  --pop-lime: #80ff3c;
+  --pop-orange: #ff7b00;
+  --pop-yellow: #ffe600;
+  --pop-violet: #b54bff;
+
+  --background: #140b3b;
+  --foreground: #ffffff;
+  --card: #221061;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
-  --popover-foreground: #242426;
+  --popover-foreground: #140b3b;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1a1b20;
-  --muted-foreground: #a3a4aa;
+  --muted: #2e177a;
+  --muted-foreground: #e6ddff;
   --accent: var(--background-accent);
-  --accent-foreground: #242426;
-  --deep: #2a2b31;
+  --accent-foreground: #12082e;
+  --deep: #0b4f6c;
   --deep-foreground: #ffffff;
-  --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #2c2e34;
+  --destructive: #ff4757;
+  --destructive-foreground: #12082e;
+  --border: #623fd1;
   --input: #d8dde5;
-  --ring: var(--primary-cta);
+  --ring: var(--pop-cyan);
 
   --font-heading: "Inter", "Inter Display", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Inter Display", ui-sans-serif, system-ui, sans-serif;
@@ -251,7 +258,7 @@
   }
 
   .btn-primary {
-    background: color-mix(in srgb, var(--primary) 88%, var(--primary-foreground));
+    background: linear-gradient(135deg, var(--primary) 0%, var(--pop-cyan) 100%);
     color: var(--primary-foreground);
   }
 
@@ -264,24 +271,24 @@
   }
 
   .btn-primary:hover {
-    color: var(--primary);
+    color: var(--accent-foreground);
   }
 
   .btn-secondary {
-    background: var(--background);
-    color: color-mix(in srgb, var(--foreground) 75%, transparent);
+    background: linear-gradient(135deg, var(--pop-pink) 0%, var(--pop-orange) 100%);
+    color: var(--secondary-cta-text);
   }
 
   .btn-secondary::before {
-    background: var(--card);
+    background: var(--pop-cyan);
   }
 
   .btn-secondary::after {
-    background: var(--foreground);
+    background: #12082e;
   }
 
   .btn-secondary:hover {
-    color: var(--foreground);
+    color: #12082e;
   }
 
   .btn-primary.btn-lime,
@@ -306,30 +313,30 @@
   }
 
   .btn-secondary.btn-nav {
-    background: var(--card);
-    color: var(--card-foreground);
+    background: linear-gradient(135deg, var(--pop-pink) 0%, var(--pop-violet) 100%);
+    color: #ffffff;
   }
 
   .btn-secondary.btn-nav::before {
-    background: var(--background);
+    background: var(--accent);
   }
 
   .btn-secondary.btn-nav::after {
-    background: var(--card-foreground);
+    background: var(--accent-foreground);
   }
 
   .btn-secondary.btn-nav:hover {
-    color: var(--card-foreground);
+    color: var(--accent-foreground);
   }
 
   [data-tone="deep"] {
     --foreground: var(--deep-foreground);
-    --muted-foreground: #a3a4aa;
+    --muted-foreground: #d6fff4;
   }
 
   [data-tone="deep"] :is(.bg-card, .kit-card) {
     --foreground: var(--card-foreground);
-    --muted-foreground: #a3a4aa;
+    --muted-foreground: #e6ddff;
   }
 
   [data-tone="deep"] .btn-primary {
@@ -437,21 +444,42 @@
   [data-pattern="glow"] .kit-pattern {
     display: block;
     background:
-      radial-gradient(40% 35% at 15% 10%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 70%),
-      radial-gradient(45% 40% at 90% 20%, color-mix(in oklch, var(--secondary) 90%, transparent), transparent 70%);
+      radial-gradient(45% 40% at 12% 10%, color-mix(in srgb, var(--pop-pink) 42%, transparent), transparent 70%),
+      radial-gradient(45% 40% at 88% 18%, color-mix(in srgb, var(--pop-cyan) 38%, transparent), transparent 70%),
+      radial-gradient(50% 45% at 50% 55%, color-mix(in srgb, var(--pop-violet) 30%, transparent), transparent 70%),
+      radial-gradient(40% 35% at 18% 88%, color-mix(in srgb, var(--pop-lime) 28%, transparent), transparent 70%),
+      radial-gradient(40% 35% at 85% 85%, color-mix(in srgb, var(--pop-orange) 32%, transparent), transparent 70%);
   }
 }
 
 [data-wash] {
-  mix-blend-mode: luminosity;
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  filter: saturate(1.8);
 }
 
 [data-wash-frame] {
-  background-color: color-mix(in oklab, var(--deep) 30%, var(--card));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pop-pink) 35%, var(--card)), color-mix(in srgb, var(--pop-cyan) 30%, var(--deep)));
 }
 
 .kit-accent-tint {
-  background-color: color-mix(in oklab, var(--accent) 30%, var(--secondary));
+  background: linear-gradient(135deg, var(--pop-cyan) 0%, var(--primary) 100%);
+  color: #12082e;
+}
+
+.vibrant-shell {
+  background:
+    radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--pop-pink) 42%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--pop-cyan) 38%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 52% 85%, color-mix(in srgb, var(--pop-orange) 30%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 20% 78%, color-mix(in srgb, var(--pop-lime) 24%, transparent) 0%, transparent 44%);
+}
+
+.vibrant-text {
+  background: linear-gradient(95deg, #ffe600 0%, #00f5a0 34%, #00e5ff 66%, #ff4fa3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

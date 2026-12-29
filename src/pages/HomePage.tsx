@@ -1,4 +1,5 @@
 import HeroBoardFrameMedia from "@/components/sections/hero/HeroBoardFrameMedia";
+import HouseWalkthrough3D from "@/components/sections/walkthrough/HouseWalkthrough3D";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
@@ -7,6 +8,7 @@ import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactVisitPhotoTray from "@/components/sections/contact/ContactVisitPhotoTray";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFillMedia from "@/components/loaders/LoaderChipFillMedia";
+import Model1dc23e77 from "@/components/custom/Model1dc23e77";
 
 export default function HomePage() {
   return (
@@ -20,7 +22,9 @@ export default function HomePage() {
       />
 
       <div id="home" data-webild-section="HeroBoardFrameMedia" data-webild-section-id="HeroBoardFrameMedia-1" data-section="home">
-        <HeroBoardFrameMedia videoSrc="https://storage.googleapis.com/webild/users/user_3O9DJYNMbYJl0Of7rpv32MRGwft/generated/videos/first-build-a6dad158-739c-416e-8153-379cb8c507fc-1798547430407.mp4"
+        <HeroBoardFrameMedia
+          model={<Model1dc23e77 />}
+          modelAriaLabel="3D house model with lawn, driveway, deck, and tree"
           className="bg-transparent"
           tag="Lawn mowing in Saaremaa"
           title="Reliable lawn mowing across Saaremaa"
@@ -28,6 +32,10 @@ export default function HomePage() {
           primaryButton={{
             text: "Send an inquiry",
             href: "#contact-visit-photo-tray"
+          }}
+          secondaryButton={{
+            text: "Walk inside",
+            href: "#house-walkthrough"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/green-grass-field-blue-sky-white-clouds-daytime_395237-60.jpg"
           imageAlt="green grass field under blue sky"
@@ -62,6 +70,10 @@ export default function HomePage() {
             }
           ]}
         />
+      </div>
+
+      <div id="house-walkthrough" data-webild-section="HouseWalkthrough3D" data-webild-section-id="HouseWalkthrough3D-1" data-section="house-walkthrough">
+        <HouseWalkthrough3D />
       </div>
 
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">

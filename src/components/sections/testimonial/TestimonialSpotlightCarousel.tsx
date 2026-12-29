@@ -15,10 +15,10 @@ const SPRING = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const HEADER_VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
 
 const SURFACES = [
-  "bg-accent text-accent-foreground",
-  "kit-accent-tint bg-[color-mix(in_oklch,var(--accent)_30%,var(--secondary))] text-foreground",
-  "bg-secondary text-secondary-foreground",
-  "bg-[color-mix(in_oklch,var(--deep)_12%,var(--background))] text-foreground",
+  "bg-gradient-to-br from-[#ffe600] to-[#ff9138] text-[#12082e]",
+  "bg-gradient-to-br from-[#00e5ff] to-[#00f5a0] text-[#12082e]",
+  "bg-gradient-to-br from-[#ff4fa3] to-[#b54bff] text-white",
+  "bg-gradient-to-br from-[#80ff3c] to-[#00e5ff] text-[#12082e]",
 ];
 
 type Stat = { label: string; value: string };
