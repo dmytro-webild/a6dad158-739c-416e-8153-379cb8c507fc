@@ -108,14 +108,28 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
           const photo = Boolean(item.imageSrc);
           const rows = (item.rows ?? []).slice(0, 4);
           const pills = (item.tags ?? []).slice(0, 8);
+          const cardAccents = [
+            "bg-gradient-to-br from-[#ff2e93]/35 via-[#221061]/80 to-[#0b4f6c]/80 ring-[#ff4fa3]/45",
+            "bg-gradient-to-br from-[#00e5ff]/30 via-[#0b4f6c]/80 to-[#221061]/85 ring-[#00e5ff]/45",
+            "bg-gradient-to-br from-[#ffe600]/28 via-[#ff7b00]/20 to-[#221061]/85 ring-[#ffe600]/45",
+            "bg-gradient-to-br from-[#00f5a0]/30 via-[#b54bff]/22 to-[#221061]/85 ring-[#00f5a0]/45",
+          ];
+          const pillColors = [
+            "bg-[#ffe600] text-[#12082e]",
+            "bg-[#ff4fa3] text-[#12082e]",
+            "bg-[#00f5a0] text-[#12082e]",
+            "bg-[#00e5ff] text-[#12082e]",
+            "bg-[#ff9138] text-[#12082e]",
+            "bg-[#d18bff] text-[#12082e]",
+          ];
           return (
             <BentoArticle
               key={index}
               reduce={reduceMotion}
               variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 3) * 0.1 } } }}
               className={cn(
-                "relative isolate flex min-h-[22rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl lg:min-h-0",
-                photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
+                "relative isolate flex min-h-[22rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl lg:min-h-0",
+                photo ? "bg-deep/45 text-white ring-white/25" : cn("text-white", cardAccents[index % cardAccents.length]),
                 lgSpan[index % 4],
                 xlSpan[index % 6],
               )}
@@ -136,8 +150,8 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
               {item.tag && (
                 <p
                   className={cn(
-                    "mb-[16px] w-fit max-w-full rounded-full px-[12px] py-[4px] text-[length:var(--text-label)] leading-[1.5]",
-                    photo ? "bg-white/15 text-white backdrop-blur-md" : "bg-accent text-accent-foreground",
+                    "mb-[16px] w-fit max-w-full rounded-full px-[12px] py-[4px] text-[length:var(--text-label)] font-semibold leading-[1.5]",
+                    photo ? "bg-white/20 text-white backdrop-blur-md" : "bg-accent text-accent-foreground",
                   )}
                 >
                   {item.tag}
@@ -145,7 +159,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
               )}
               <h3 className="max-w-[16ch] text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]">{item.title}</h3>
               {item.description && (
-                <p className={cn("mt-[10px] max-w-[22rem] text-[length:var(--text-body)] leading-[1.5] text-balance", photo ? "text-white/85" : "text-deep-foreground/65")}>
+                <p className={cn("mt-[10px] max-w-[22rem] text-[length:var(--text-body)] leading-[1.5] text-balance", photo ? "text-white/90" : "text-white/80")}>
                   {item.description}
                 </p>
               )}
@@ -156,9 +170,9 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                 >
                   <MakroCounter
                     value={item.value}
-                    className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] leading-[1.05] tracking-[var(--heading-tracking)]"
+                    className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] leading-[1.05] tracking-[var(--heading-tracking)] text-accent"
                   />
-                  {item.valueLabel && <p className={cn("text-[length:var(--text-body)] leading-[1.4]", photo ? "text-white/60" : "text-deep-foreground/60")}>{item.valueLabel}</p>}
+                  {item.valueLabel && <p className={cn("text-[length:var(--text-body)] leading-[1.4]", photo ? "text-white/75" : "text-white/80")}>{item.valueLabel}</p>}
                 </motion.div>
               ) : rows.length > 0 ? (
                 <div className="mt-auto flex w-full max-w-[24rem] flex-col gap-[8px] pt-[28px]">
@@ -166,11 +180,11 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                     <motion.div
                       key={rowIndex}
                       variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...small, delay: 0.3 + rowIndex * 0.1 } } }}
-                      className="flex items-center justify-between gap-[16px] rounded-[var(--radius-image)] bg-card px-[16px] py-[14px] text-left text-card-foreground"
+                      className="flex items-center justify-between gap-[16px] rounded-[var(--radius-image)] bg-card px-[16px] py-[14px] text-left text-card-foreground ring-1 ring-white/10"
                     >
                       <p className="min-w-0 text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{row.label}</p>
                       {row.value && (
-                        <p className={cn("shrink-0 whitespace-nowrap rounded-full px-[10px] py-[2px] text-[length:var(--text-small)] leading-[1.5]", rowIndex === 0 ? "bg-accent text-accent-foreground" : "bg-background text-foreground")}>
+                        <p className={cn("shrink-0 whitespace-nowrap rounded-full px-[10px] py-[2px] text-[length:var(--text-small)] font-semibold leading-[1.5]", pillColors[rowIndex % pillColors.length])}>
                           {row.value}
                         </p>
                       )}
@@ -187,8 +201,8 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                         shown: { opacity: 1, y: 0, rotate: tilts[pillIndex % tilts.length], transition: { ...reveal, delay: 0.1 + pillIndex * 0.05 } },
                       }}
                       className={cn(
-                        "max-w-full whitespace-nowrap rounded-full px-[18px] py-[8px] text-[length:var(--text-body-lg)] leading-[1.4]",
-                        photo ? "bg-white/20 text-white backdrop-blur-md" : pillIndex % 3 === 0 ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground",
+                        "max-w-full whitespace-nowrap rounded-full px-[18px] py-[8px] text-[length:var(--text-body-lg)] font-medium leading-[1.4]",
+                        photo ? "bg-white/25 text-white backdrop-blur-md" : pillColors[pillIndex % pillColors.length],
                       )}
                     >
                       {pill}

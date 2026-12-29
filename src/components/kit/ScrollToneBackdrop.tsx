@@ -58,6 +58,7 @@ const ScrollToneBackdrop = ({ span = 0.3 }: { span?: number }) => {
       {tones.map((tone, index) => (
         <Layer key={`${index}-${tone}`} tone={tone} index={index} tops={tops} scrollY={scrollY} span={span} reduce={reduce} />
       ))}
+      <div className="vibrant-shell absolute inset-0" />
     </div>
   );
 };

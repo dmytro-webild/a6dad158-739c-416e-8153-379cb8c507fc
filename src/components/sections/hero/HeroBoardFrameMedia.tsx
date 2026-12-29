@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { List } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import FloatingModelScene from "@/components/kit/FloatingModelScene";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
 import ScrollScrubVideo from "@/components/kit/ScrollScrubVideo";
@@ -23,6 +24,8 @@ type HeroBoardFrameMediaProps = {
   imageSrc: string;
   imageAlt?: string;
   videoSrc?: string;
+  model?: ReactNode;
+  modelAriaLabel?: string;
   kpis?: Kpi[];
   introDelay?: number;
   ariaLabel?: string;
@@ -280,6 +283,159 @@ const BoardStill = ({
   );
 };
 
-const HeroBoardFrameMedia = (props: HeroBoardFrameMediaProps) => (props.videoSrc ? <BoardVideo {...props} /> : <BoardStill {...props} />);
+const BoardModel = ({
+  tag,
+  title,
+  description,
+  primaryButton,
+  secondaryButton,
+  model,
+  modelAriaLabel = "3D house model",
+  kpis = [],
+  introDelay = 0,
+  ariaLabel,
+  className,
+}: HeroBoardFrameMediaProps) => {
+  const reduce = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+  const flatProgress = useMotionValue(0);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 28, mass: 0.6 });
+  const spin = useTransform(smoothScroll, [0, 1], reduce ? [-0.35, -0.35] : [-0.4, Math.PI * 0.85]);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "120px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const appear = (y: number, delay: number) =>
+    reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
+
+  const kpiGradients = [
+    "from-[#ff2e93]/35 via-[#b54bff]/25 to-[#221061]/90 ring-[#ff4fa3]/50",
+    "from-[#00e5ff]/35 via-[#00f5a0]/25 to-[#221061]/90 ring-[#00f5a0]/50",
+    "from-[#ffe600]/35 via-[#ff7b00]/25 to-[#221061]/90 ring-[#ffe600]/50",
+  ];
+
+  return (
+    <section
+      ref={sectionRef}
+      data-scene
+      aria-label={ariaLabel ?? "Hero"}
+      className={cn("relative isolate overflow-x-clip bg-transparent pb-[var(--section-space)] pt-[clamp(6rem,9vw,8rem)] text-foreground", className)}
+    >
+      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        {tag && (
+          <motion.div
+            {...appear(24, 0)}
+            className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-gradient-to-r from-[#ff2e93] via-[#ff7b00] to-[#ffe600] p-[1.5px] shadow-[0_0_24px_rgba(255,46,147,0.45)]"
+          >
+            <div className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card/95 px-[0.95rem] py-[0.375rem] text-foreground">
+              <List aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+              <p className="truncate text-[length:var(--text-label)] font-medium leading-[1.5]">{tag}</p>
+            </div>
+          </motion.div>
+        )}
+
+        <MakroTitle
+          tag="h1"
+          text={title}
+          immediate
+          byLine
+          delay={introDelay + 0.1}
+          className="mt-[clamp(1.25rem,2.4vw,1.85rem)] max-w-[12em] text-[length:var(--text-display)] font-medium leading-[1.12] tracking-[var(--heading-tracking)] text-white"
+        />
+
+        {description && (
+          <motion.p
+            {...appear(36, 0.35)}
+            className="mt-[clamp(0.875rem,1.8vw,1.35rem)] max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground"
+          >
+            {description}
+          </motion.p>
+        )}
+
+        {(primaryButton || secondaryButton) && (
+          <motion.div
+            {...appear(36, 0.5)}
+            className="mt-[clamp(1.5rem,3vw,2.25rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1rem]"
+          >
+            {primaryButton && (
+              <a href={primaryButton.href} className="btn-primary btn-lg">
+                {primaryButton.text}
+              </a>
+            )}
+            {secondaryButton && (
+              <a href={secondaryButton.href} className="btn-secondary btn-lg">
+                {secondaryButton.text}
+              </a>
+            )}
+          </motion.div>
+        )}
+      </div>
+
+      <div className="relative mx-auto mt-[clamp(2rem,4.5vw,3.5rem)] w-[var(--container)]">
+        <div
+          ref={stageRef}
+          data-hero-board
+          role="img"
+          aria-label={modelAriaLabel}
+          className="relative h-[45svh] min-h-[280px] w-full overflow-hidden rounded-[var(--radius-card)] bg-[radial-gradient(ellipse_at_20%_15%,#ff4fa3_0%,transparent_52%),radial-gradient(ellipse_at_82%_18%,#00e5ff_0%,transparent_50%),radial-gradient(ellipse_at_50%_95%,#ffe600_0%,transparent_52%),linear-gradient(160deg,#2d1285_0%,#0f5c8a_52%,#190b4a_100%)] p-[clamp(0.5rem,1vw,0.85rem)] shadow-[0_2rem_4.5rem_-1.5rem_rgba(0,229,255,0.45)] ring-2 ring-white/25 sm:h-[clamp(24rem,56svh,38rem)]"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.22)_0%,transparent_64%)]" />
+          <FloatingModelScene
+            model={model}
+            progress={flatProgress}
+            spin={spin}
+            started={true}
+            active={inView}
+            reduce={reduce}
+            shadow={true}
+            reflect={true}
+            env="studio"
+          />
+        </div>
+
+        {kpis.length > 0 && (
+          <div className="mt-[clamp(1rem,2vw,1.5rem)] grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-3">
+            {kpis.slice(0, 3).map((kpi, i) => (
+              <motion.div
+                key={`${i}-${kpi.label}`}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...spring, delay: introDelay + 0.35 + i * 0.1 }}
+                className={cn(
+                  "flex flex-col justify-between gap-2 rounded-[var(--radius-image)] bg-gradient-to-br p-[clamp(1rem,1.6vw,1.35rem)] text-white shadow-[0_1rem_2.5rem_-1.25rem_rgba(18,8,46,0.75)] ring-1 backdrop-blur-xl",
+                  kpiGradients[i % kpiGradients.length],
+                )}
+              >
+                <p className="text-[length:var(--text-small)] leading-[1.3] text-white/85 [overflow-wrap:anywhere]">{kpi.label}</p>
+                <div className="flex flex-wrap items-center gap-x-[0.5rem] gap-y-[0.25rem]">
+                  <p className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:clamp(1.5rem,2.8vw,2.25rem)] font-semibold leading-[1.08] tracking-[var(--heading-tracking)] text-white">
+                    {kpi.value}
+                  </p>
+                  {kpi.delta && (
+                    <p className="shrink-0 rounded-full bg-accent px-[0.5rem] py-[0.0625rem] text-[length:0.75rem] font-medium leading-[1.5] text-accent-foreground">
+                      {kpi.delta}
+                    </p>
+                  )}
+                </div>
+                {kpi.trend && kpi.trend.length > 1 && <Spark points={kpi.trend} />}
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+const HeroBoardFrameMedia = (props: HeroBoardFrameMediaProps) =>
+  props.model ? <BoardModel {...props} /> : props.videoSrc ? <BoardVideo {...props} /> : <BoardStill {...props} />;
 
 export default HeroBoardFrameMedia;

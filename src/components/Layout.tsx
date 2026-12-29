@@ -4,11 +4,15 @@ import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark"
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="glow">
       <header data-webild-section="Header">
         <NavbarFloatingPillMedia
           brand="Noor niidumees"
           navItems={[
+            {
+              name: "Walkthrough",
+              href: "#house-walkthrough"
+            },
             {
               name: "About",
               href: "#about"
@@ -38,7 +42,7 @@ export default function Layout() {
           logoSrc="https://storage.googleapis.com/webild/generated/logos/a6dad158-739c-416e-8153-379cb8c507fc-1798547420350.svg"
         />
       </header>
-      <main className="flex-grow" data-button="chip" data-card="tray" data-pattern="none">
+      <main className="flex-grow" data-button="chip" data-card="tray" data-pattern="glow">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" data-section="footer">
@@ -66,6 +70,10 @@ export default function Layout() {
             {
               title: "Explore",
               links: [
+                {
+                  text: "Walkthrough",
+                  href: "#house-walkthrough"
+                },
                 {
                   text: "About",
                   href: "#about"
